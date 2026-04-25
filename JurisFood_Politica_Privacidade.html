@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Política de Privacidade — JurisFood</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --preto:   #0D0B07;
+    --escuro:  #1A1209;
+    --dourado: #C9A84C;
+    --ouro2:   #E8C76A;
+    --creme:   #F7F3EC;
+    --papel:   #FDFAF5;
+    --cinza:   #6B6256;
+    --linha:   #E2DAD0;
+    --verde:   #1A5C35;
+    --branco:  #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--papel);
+    color: var(--preto);
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--escuro);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--dourado);
+  }
+
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .logo img { height: 36px; display: block; }
+
+  .header-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--dourado);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 5px 14px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--escuro);
+    padding: 72px 40px 64px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 100%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--dourado);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    position: relative;
+  }
+  .hero-eyebrow::before,
+  .hero-eyebrow::after {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--dourado);
+    opacity: 0.5;
+  }
+
+  .hero h1 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 700;
+    color: var(--branco);
+    line-height: 1.2;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .hero p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+    max-width: 480px;
+    margin: 0 auto 32px;
+    position: relative;
+  }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    font-family: 'DM Mono', monospace;
+  }
+  .hero-meta-item span {
+    width: 6px; height: 6px;
+    background: var(--dourado);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── ÍNDICE ── */
+  .indice {
+    background: var(--creme);
+    border-bottom: 1px solid var(--linha);
+    padding: 32px 40px;
+  }
+
+  .indice-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .indice-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cinza);
+    white-space: nowrap;
+    padding-top: 4px;
+  }
+
+  .indice-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+
+  .indice-links a {
+    font-size: 13px;
+    color: var(--verde);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 4px 0;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s;
+  }
+  .indice-links a:hover { border-color: var(--verde); }
+
+  /* ── CONTEÚDO ── */
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 64px 40px 100px;
+  }
+
+  /* Seção */
+  .section {
+    margin-bottom: 64px;
+    scroll-margin-top: 80px;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--dourado);
+    letter-spacing: 0.12em;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .section h2 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--preto);
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--linha);
+    line-height: 1.3;
+  }
+
+  .section p {
+    font-size: 15px;
+    color: #3D3428;
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+
+  .section p:last-child { margin-bottom: 0; }
+
+  /* Tabela de dados */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0 14px;
+    font-size: 14px;
+  }
+
+  .data-table thead tr {
+    background: var(--escuro);
+  }
+
+  .data-table thead th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dourado);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .data-table tbody tr {
+    border-bottom: 1px solid var(--linha);
+    transition: background 0.15s;
+  }
+  .data-table tbody tr:hover { background: var(--creme); }
+
+  .data-table tbody td {
+    padding: 14px 16px;
+    color: #3D3428;
+    line-height: 1.5;
+    vertical-align: top;
+  }
+
+  .data-table tbody td:first-child {
+    font-weight: 600;
+    color: var(--preto);
+    white-space: nowrap;
+  }
+
+  .badge-legal {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    background: rgba(26,92,53,0.1);
+    color: var(--verde);
+    border: 1px solid rgba(26,92,53,0.2);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* Lista */
+  .policy-list {
+    list-style: none;
+    margin: 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .policy-list li {
+    display: flex;
+    gap: 12px;
+    font-size: 15px;
+    color: #3D3428;
+    line-height: 1.6;
+    align-items: flex-start;
+  }
+
+  .policy-list li::before {
+    content: '›';
+    color: var(--dourado);
+    font-size: 18px;
+    line-height: 1.3;
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+
+  /* Destaque Meta */
+  .meta-box {
+    background: var(--escuro);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-left: 3px solid var(--dourado);
+    padding: 24px 28px;
+    margin: 20px 0;
+  }
+
+  .meta-box-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--dourado);
+    margin-bottom: 10px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .meta-box p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    margin-bottom: 0 !important;
+  }
+
+  .meta-box a {
+    color: var(--ouro2);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(232,199,106,0.4);
+    transition: border-color 0.15s;
+  }
+  .meta-box a:hover { border-color: var(--ouro2); }
+
+  /* Caixa de direitos */
+  .rights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .right-card {
+    background: var(--creme);
+    border: 1px solid var(--linha);
+    border-top: 2px solid var(--dourado);
+    padding: 20px 18px;
+  }
+
+  .right-card h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--preto);
+    margin-bottom: 6px;
+  }
+
+  .right-card p {
+    font-size: 12px !important;
+    color: var(--cinza) !important;
+    line-height: 1.55 !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* Contato */
+  .contact-box {
+    background: var(--creme);
+    border: 1px solid var(--linha);
+    padding: 32px 36px;
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .contact-item {}
+  .contact-item label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cinza);
+    display: block;
+    margin-bottom: 4px;
+    font-family: 'DM Mono', monospace;
+  }
+  .contact-item a,
+  .contact-item span {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--verde);
+    text-decoration: none;
+  }
+  .contact-item a:hover { text-decoration: underline; }
+
+  /* Aviso importante */
+  .alert {
+    background: #FFFBF0;
+    border: 1px solid rgba(201,168,76,0.4);
+    border-left: 3px solid var(--dourado);
+    padding: 18px 22px;
+    margin: 16px 0;
+    font-size: 14px;
+    color: #6B5A20;
+    line-height: 1.65;
+  }
+
+  .alert strong { color: #5A4A10; }
+
+  /* Divisor de seção */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 48px 0 40px;
+    opacity: 0.4;
+  }
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--dourado);
+  }
+  .section-divider span {
+    font-size: 12px;
+    color: var(--dourado);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--escuro);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 40px;
+    text-align: center;
+  }
+
+  .footer-inner {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  footer img { height: 30px; margin-bottom: 16px; opacity: 0.9; }
+
+  footer p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    line-height: 1.8;
+  }
+
+  footer a {
+    color: rgba(201,168,76,0.6);
+    text-decoration: none;
+  }
+  footer a:hover { color: var(--dourado); }
+
+  /* ── RESPONSIVO ── */
+  @media (max-width: 640px) {
+    .header-inner,
+    .indice,
+    .content { padding-left: 24px; padding-right: 24px; }
+    .hero { padding: 52px 24px 48px; }
+    .contact-box { grid-template-columns: 1fr; }
+    .indice-inner { flex-direction: column; gap: 16px; }
+    footer { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <img src="data:image/png;base64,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" alt="JurisFood">
+    </div>
+    <div class="header-badge">Política de Privacidade</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Documento Legal</div>
+  <h1>Política de Privacidade<br>JurisFood</h1>
+  <p>Como coletamos, usamos e protegemos seus dados no aplicativo JurisFood e em nossos serviços integrados.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><span></span> Versão 1.0</div>
+    <div class="hero-meta-item"><span></span> Vigente desde 01/05/2025</div>
+    <div class="hero-meta-item"><span></span> Compatível com LGPD e Meta Platform</div>
+  </div>
+</section>
+
+<!-- ÍNDICE -->
+<nav class="indice" aria-label="Índice">
+  <div class="indice-inner">
+    <span class="indice-label">Índice</span>
+    <div class="indice-links">
+      <a href="#s1">1. Quem somos</a>
+      <a href="#s2">2. Dados coletados</a>
+      <a href="#s3">3. Login com Meta</a>
+      <a href="#s4">4. Como usamos</a>
+      <a href="#s5">5. Compartilhamento</a>
+      <a href="#s6">6. Retenção</a>
+      <a href="#s7">7. Seus direitos</a>
+      <a href="#s8">8. Segurança</a>
+      <a href="#s9">9. Alterações</a>
+      <a href="#s10">10. Contato</a>
+    </div>
+  </div>
+</nav>
+
+<!-- CONTEÚDO -->
+<main class="content">
+
+  <!-- 1 -->
+  <div class="section" id="s1">
+    <span class="section-num">01 —</span>
+    <h2>Quem somos e como nos contatar</h2>
+    <p>A <strong>JurisFood</strong> é uma plataforma de documentos jurídicos voltada ao setor de food service — restaurantes, bares, pizzarias, lanchonetes e demais estabelecimentos de alimentação. Disponibilizamos kits de contratos, regulamentos e documentos trabalhistas em formato digital.</p>
+    <p>O aplicativo JurisFood é desenvolvido e operado por:</p>
+    <div class="contact-box">
+      <div class="contact-item">
+        <label>Responsável</label>
+        <span>JurisFood — Kit Jurídico para Food Service</span>
+      </div>
+      <div class="contact-item">
+        <label>E-mail para privacidade</label>
+        <a href="mailto:privacidade@jurisfood.com.br">privacidade@jurisfood.com.br</a>
+      </div>
+      <div class="contact-item">
+        <label>E-mail geral</label>
+        <a href="mailto:contato@jurisfood.com.br">contato@jurisfood.com.br</a>
+      </div>
+      <div class="contact-item">
+        <label>Site</label>
+        <a href="https://jurisfood.com.br" target="_blank">jurisfood.com.br</a>
+      </div>
+    </div>
+    <p>Esta Política de Privacidade aplica-se ao aplicativo JurisFood disponível na plataforma Meta (Facebook e Instagram), bem como ao site e demais serviços digitais da JurisFood.</p>
+  </div>
+
+  <div class="section-divider"><span>§</span></div>
+
+  <!-- 2 -->
+  <div class="section" id="s2">
+    <span class="section-num">02 —</span>
+    <h2>Quais dados coletamos e por quê</h2>
+    <p>Coletamos apenas os dados estritamente necessários para o funcionamento do aplicativo e para a prestação dos nossos serviços, conforme descrito abaixo:</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Dado</th>
+          <th>Finalidade</th>
+          <th>Base Legal (LGPD)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Nome completo</td>
+          <td>Identificação do usuário e personalização do acesso</td>
+          <td><span class="badge-legal">Execução de contrato — art. 7°, V</span></td>
+        </tr>
+        <tr>
+          <td>Endereço de e-mail</td>
+          <td>Entrega dos documentos adquiridos, comunicações sobre o pedido e suporte</td>
+          <td><span class="badge-legal">Execução de contrato — art. 7°, V</span></td>
+        </tr>
+        <tr>
+          <td>ID de usuário Meta</td>
+          <td>Autenticação via login com Facebook/Instagram</td>
+          <td><span class="badge-legal">Legítimo interesse — art. 7°, IX</span></td>
+        </tr>
+        <tr>
+          <td>Foto de perfil (Meta)</td>
+          <td>Exibição no perfil interno do app (opcional)</td>
+          <td><span class="badge-legal">Consentimento — art. 7°, I</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="alert">
+      <strong>Não coletamos:</strong> dados de localização, dados financeiros ou bancários, dados sensíveis (saúde, origem racial, dados biométricos), dados de menores de 18 anos, ou qualquer dado além dos listados acima.
+    </div>
+  </div>
+
+  <div class="section-divider"><span>§</span></div>
+
+  <!-- 3 -->
+  <div class="section" id="s3">
+    <span class="section-num">03 —</span>
+    <h2>Login com conta Meta (Facebook / Instagram)</h2>
+    <p>O aplicativo JurisFood oferece a opção de autenticação via <strong>Login com Facebook</strong>, conforme as Políticas da Plataforma Meta. Ao usar essa funcionalidade:</p>
+
+    <div class="meta-box">
+      <div class="meta-box-label">⬡ Integração Meta Platform</div>
+      <p>Solicitamos acesso apenas às permissões mínimas necessárias: <strong style="color:rgba(255,255,255,0.8)">nome público e endereço de e-mail</strong>. Não solicitamos acesso à sua lista de amigos, histórico de publicações, mensagens privadas, dados de saúde ou qualquer outra informação além das listadas. Você pode revogar o acesso do aplicativo JurisFood à sua conta Meta a qualquer momento em <a href="https://www.facebook.com/settings?tab=applications" target="_blank" rel="noopener">facebook.com/settings → Aplicativos</a>.</p>
+    </div>
+
+    <p>Os dados recebidos da Meta são utilizados exclusivamente para criar e manter sua conta no aplicativo JurisFood. Não utilizamos esses dados para fins de publicidade ou para criar perfis de comportamento.</p>
+    <p>Para entender como a Meta trata seus dados antes de nos enviá-los, consulte a <a href="https://www.facebook.com/policy.php" target="_blank" rel="noopener" style="color:var(--verde);font-weight:500">Política de Privacidade da Meta</a>.</p>
+  </div>
+
+  <div class="section-divider"><span>§</span></div>
+
+  <!-- 4 -->
+  <div class="section" id="s4">
+    <span class="section-num">04 —</span>
+    <h2>Como utilizamos seus dados</h2>
+    <p>Utilizamos os dados coletados exclusivamente para as seguintes finalidades:</p>
+    <ul class="policy-list">
+      <li>Criar e manter sua conta de acesso ao aplicativo JurisFood</li>
+      <li>Entregar os documentos e kits adquiridos no endereço de e-mail cadastrado</li>
+      <li>Responder a solicitações de suporte e atendimento</li>
+      <li>Enviar comunicações sobre pedidos, atualizações dos documentos e mudanças no serviço</li>
+      <li>Cumprir obrigações legais e regulatórias aplicáveis</li>
+      <li>Prevenir fraudes e garantir a segurança do serviço</li>
+    </ul>
+    <p>Não utilizamos seus dados para publicidade direcionada de terceiros, venda de perfis ou qualquer finalidade não listada acima sem o seu consentimento prévio e expresso.</p>
+  </div>
+
+  <div class="section-divider"><span>§</span></div>
+
+  <!-- 5 -->
+  <div class="section" id="s5">
+    <span class="section-num">05 —</span>
+    <h2>Compartilhamento de dados</h2>
+    <p><strong>Não vendemos, alugamos ou comercializamos seus dados pessoais.</strong> Podemos compartilhá-los apenas nas seguintes situações:</p>
+    <ul class="policy-list">
+      <li><strong>Provedores de serviço essenciais:</strong> plataformas de envio de e-mail (ex.: entrega dos documentos), processadores de pagamento — apenas o necessário para executar o serviço contratado</li>
+      <li><strong>Plataforma Meta:</strong> os dados são recebidos da Meta via login; não os reenviamos à Meta além do que é tecnicamente necessário para a autenticação</li>
+      <li><strong>Obrigação legal:</strong> quando exigido por lei, decisão judicial ou autoridade competente</li>
+      <li><strong>Proteção de direitos:</strong> quando necessário para defender os direitos ou a segurança da JurisFood ou de terceiros</li>
+    </ul>
+    <p>Qualquer fornecedor que receba dados em nosso nome está contratualmente obrigado a protegê-los com padrão equivalente ao desta Política.</p>
+  </div>
+
+  <div class="section-divider"><span>§</span></div>
+
+  <!-- 6 -->
+  <div class="section" id="s6">
+    <span class="section-num">06 —</span>
+    <h2>Por quanto tempo mantemos seus dados</h2>
+    <p>Mantemos seus dados pelo tempo necessário para cumprir as finalidades descritas nesta Política:</p>
+    <ul class="policy-list">
+      <li><strong>Dados da conta ativa:</strong> enquanto você mantiver conta ativa no aplicativo</li>
+      <li><strong>Dados de transações:</strong> 5 (cinco) anos, conforme exigência fiscal e contábil (art. 174 do CTN)</li>
+      <li><strong>Dados de e-mail para comunicações:</strong> até você solicitar a remoção ou cancelar o consentimento</li>
+      <li><strong>Dados recebidos via Meta:</strong> mantidos apenas enquanto necessário para a autenticação; excluídos quando você desconectar o aplicativo</li>
+    </ul>
+    <p>Após o término do prazo aplicável, os dados são excluídos ou anonimizados de forma segura.</p>
+  </div>
+
+  <div class="section-divider"><span>§</span></div>
+
+  <!-- 7 -->
+  <div class="section" id="s7">
+    <span class="section-num">07 —</span>
+    <h2>Seus direitos como titular de dados</h2>
+    <p>Nos termos da Lei Geral de Proteção de Dados (Lei 13.709/2018 — LGPD), você tem os seguintes direitos:</p>
+
+    <div class="rights-grid">
+      <div class="right-card">
+        <h4>Acesso</h4>
+        <p>Confirmar se tratamos seus dados e obter cópia das informações que mantemos</p>
+      </div>
+      <div class="right-card">
+        <h4>Correção</h4>
+        <p>Solicitar a atualização de dados incompletos, inexatos ou desatualizados</p>
+      </div>
+      <div class="right-card">
+        <h4>Exclusão</h4>
+        <p>Solicitar a exclusão de dados desnecessários ou tratados com base no consentimento</p>
+      </div>
+      <div class="right-card">
+        <h4>Revogação</h4>
+        <p>Revogar o consentimento dado a qualquer momento, sem custo ou penalidade</p>
+      </div>
+      <div class="right-card">
+        <h4>Portabilidade</h4>
+        <p>Solicitar seus dados em formato estruturado para uso em outro serviço</p>
+      </div>
+      <div class="right-card">
+        <h4>Reclamação</h4>
+        <p>Apresentar reclamação à ANPD — Autoridade Nacional de Proteção de Dados (gov.br/anpd)</p>
+      </div>
+    </div>
+
+    <p>Para exercer qualquer desses direitos, envie um e-mail para <a href="mailto:privacidade@jurisfood.com.br" style="color:var(--verde);font-weight:500">privacidade@jurisfood.com.br</a>. Responderemos em até <strong>15 dias úteis</strong>, conforme prazo legal.</p>
+
+    <div class="meta-box">
+      <div class="meta-box-label">⬡ Exclusão de dados via Meta</div>
+      <p>Se você usou o Login com Facebook, pode solicitar a exclusão de todos os seus dados do aplicativo JurisFood diretamente pelo Facebook: <a href="https://www.facebook.com/settings?tab=applications" target="_blank" rel="noopener">facebook.com/settings → Aplicativos e Sites</a> → JurisFood → Remover. Você também pode enviar sua solicitação para <a href="mailto:privacidade@jurisfood.com.br">privacidade@jurisfood.com.br</a> com o assunto <strong style="color:rgba(255,255,255,0.8)">"Exclusão de Dados — Meta"</strong>. Confirmaremos a exclusão em até 30 dias.</p>
+    </div>
+  </div>
+
+  <div class="section-divider"><span>§</span></div>
+
+  <!-- 8 -->
+  <div class="section" id="s8">
+    <span class="section-num">08 —</span>
+    <h2>Segurança das informações</h2>
+    <p>Adotamos medidas técnicas e organizacionais adequadas para proteger seus dados contra acesso não autorizado, perda, alteração ou destruição, incluindo:</p>
+    <ul class="policy-list">
+      <li>Transmissão de dados via protocolo HTTPS (TLS)</li>
+      <li>Controle de acesso restrito por senha e autenticação</li>
+      <li>Armazenamento em servidores com proteção contra acesso externo</li>
+      <li>Treinamento de colaboradores sobre boas práticas de privacidade</li>
+    </ul>
+    <p>Em caso de incidente de segurança que possa gerar risco ou dano a você, notificaremos os titulares afetados e a ANPD dentro dos prazos previstos na LGPD.</p>
+  </div>
+
+  <div class="section-divider"><span>§</span></div>
+
+  <!-- 9 -->
+  <div class="section" id="s9">
+    <span class="section-num">09 —</span>
+    <h2>Alterações nesta Política</h2>
+    <p>Podemos atualizar esta Política de Privacidade periodicamente para refletir mudanças nos nossos serviços, na legislação ou nas práticas da plataforma Meta. Quando isso ocorrer:</p>
+    <ul class="policy-list">
+      <li>Publicaremos a nova versão nesta página com a data de vigência atualizada</li>
+      <li>Para mudanças significativas, enviaremos aviso por e-mail ao endereço cadastrado</li>
+      <li>O uso contínuo do aplicativo após a publicação implica aceite das alterações</li>
+    </ul>
+    <p>Recomendamos revisar esta página periodicamente. A data de vigência da versão atual consta no topo desta Política.</p>
+  </div>
+
+  <div class="section-divider"><span>§</span></div>
+
+  <!-- 10 -->
+  <div class="section" id="s10">
+    <span class="section-num">10 —</span>
+    <h2>Contato e encarregado de dados</h2>
+    <p>Para dúvidas, solicitações de direitos ou qualquer questão relacionada à privacidade no aplicativo JurisFood, entre em contato:</p>
+    <div class="contact-box">
+      <div class="contact-item">
+        <label>E-mail — Privacidade</label>
+        <a href="mailto:privacidade@jurisfood.com.br">privacidade@jurisfood.com.br</a>
+      </div>
+      <div class="contact-item">
+        <label>Assunto para exclusão de dados</label>
+        <span style="color:var(--cinza);font-size:13px">"Exclusão de Dados — Meta"</span>
+      </div>
+      <div class="contact-item">
+        <label>E-mail — Geral</label>
+        <a href="mailto:contato@jurisfood.com.br">contato@jurisfood.com.br</a>
+      </div>
+      <div class="contact-item">
+        <label>Prazo de resposta</label>
+        <span style="color:var(--cinza);font-size:13px">Até 15 dias úteis</span>
+      </div>
+    </div>
+
+    <div class="alert" style="margin-top:20px">
+      <strong>Autoridade de Proteção de Dados:</strong> Se considerar que seus direitos não foram atendidos, você pode apresentar reclamação à ANPD — Autoridade Nacional de Proteção de Dados em <strong>gov.br/anpd</strong>.
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAA4ANoDASIAAhEBAxEB/8QAHQAAAQQDAQEAAAAAAAAAAAAAAAEEBQcCAwYICf/EAEAQAAEDAwMCAwMJBgMJAAAAAAECAwQABREGEiEHMRNBUQgiYRQVMjNCcYGRoQlSU5KxshY0QxcjcnN2gsHCw//EABoBAQADAQEBAAAAAAAAAAAAAAABAgQDBQb/xAAuEQACAQIEAwYGAwAAAAAAAAAAAQIDEQQhMUETYdESFFGRofAFIkKBkrFxgsH/2gAMAwEAAhEDEQA/APGuKTtS96Q1AFNAoooAoyPWpDT93k2O4pnxWID7gSU7JsNqS2QfVDiSnPHfGa+gNpsOiHvZoZ1+9040Sq8GwGao/MccNl4IPO3b2yM4oD53UVL3m5XLU91+VKgRA+UhIZttvbjoAzxhDSQM898ZqKeQ4y8tl1tTbiFFKkKSQpJHBBHkaAxore9ElsMIffivtMuEhDi2yEqI7gE9+4oiRJcsqESI/IKQVK8JsqwAMknFAaKK3MxZT7Dr7MV9xpoZdcQ2SlH3kcD8au/R8zoQegk6JdtK3uXrgR3SJbTbhCXefDWFg7EtjjIIz3+FLAoqitkZh+S6lmOy486r6KG0lSj9wFOrhZ7xbkBdwtM+Gk9lPx1tg/mKAYk4ozxVyeymxFvWvvmK7WWz3K2CK6+4JcBp1aSANpCynPfHGcV0ftB6jseidcosVg0No5bSIqHXi/aW1HcrJHYDyxXnTx7jie7RheVr67GmOHTpcRvI88Zoqxb3r6x37QtytkjRmnLXdlLaVFl2+ClolIWN6TxkHHmD61wka3XCUguRYEp9A7qbZUofmBWulVlJNzj2bM5Tgk12Xca0Vk42404W3UKbWO6VDBH4UjaFuLCG0KWo9kpGSa7HMSinUq23KI2HJVvlsIPZTjKkj8yKa5qE09A1YDSZp1CgzphzDgyZODz4TSlj9BXrXonEtlt6LOanvumbOxNYakvFz5ubbd8NvdjccZz7p5+6sOPxywcFK17u1rmjD0HWdr2PINFZPOreececOVuKKlH1JOTWGa3mcU0lFLxQBSUtFAHaiiigA9q+jlm59h9r/pM/2GvnGa+il4mM6R9iFhF+WmG8rTTbCWlnClOuoGxAB+17w4++gOL/AGc11m3LT2pIk1xt5q3OR0RMsoCmkqSvI3AZI4Hc152RdZ1q9qm4PQHktqf1g8w6FtJcC21zCFJIUCOQa632NetGm+lU2+QdVMS0wrr4K0So7fiFpbe4YUnOSCFdx2x8ab6o1V0Ms3VF7XWno+pNVzH7p84CLMSmNEYWpzepWfrHCCSUp90ZxkmpBa/7ShKGrJoZtpCUJTImbUpGAMJZ8q6/2Tbq5dvZau9xvqBNLInMOFtCGnHGENA7NyU98EgE5PNVh7UPV3oz1X0zZlJuepRPtq3XGoseClG4uJSCla1nCcbRynd58c8Z9E+tfSjQHReXoGbdNQTX5vykuyWbUlKUF5G3CQXMnA9cZoCqr37QGpZWgLhoOz2DT2n7FJ2Ibbt8ZSXW0JUDgrKjvKsAFRGTz616g03cJV49hSfdLgtDs1+yyfGeS0lBc2rUATtABOAOa8HXWNambyqPbro7MgbhiU5FLSsHuS3uPb7+a9V6d62dJbX7PC+lK7vqBx5dvdiqnptICQpaircEeJnAJ9aAc+xI7oO59M77pONeGtP68uC3W0zwUpl+GpIDamFHvt5ylJznJ8waherOjuufTLQeprbfLu9rfR9zihpySX1uqhLDiVJdKF5UjsQcEp97k1Vdp/2Q3DQ7NjueoLtZ7/bZzzkW8s2ve1KYXtKUuISrekpIODzjJ754s8df7PpXodddBRdSXfXt2uDDsVubOilhmK04jYQCtRcXgEkZ88eVAc57FsVKb/qG5qHLUVuOD6b17v8A51EdbtVaQd6qXhF00Z85vRnUsLkfOTrfiBIH2U8D0rLop1A0RoCzS48mXdJUqY6lxxTcIBKQkYCRleT3PPxqtuosy0XTU028Wq4yZSZshbqkPxvDU3nyzuINfOUcPOr8SqVZxko2STzXhurHpTqRhhYxi03voy6ujOiNG6y1Tc9YfNbbdgjOtxrdb1p9zelpBWpY+1gnz7k5NVprvqXqh/XEqVabrJtcSHJU3Cixl+G00hBwPcHBzjnI5p50S6oJ0Q3ItdxjOvW2Q74wU1ytpeACcHuCAPyqMurHTt3U7t2Tfp71udeL6oSYSg6cnJRvJAA8s1alRnTxdR14uUUko5Xy3+73bEpxlRjw2k757e0Xf1/slt1T0vtOonIbDF/dMQNupTtUovbQUK8yBu8+2KiOpUO39HemMSHphltq+z3Aw9cykF/hOVqSr7POAMdgT51V/UrqpdNVzoKYbIt9ttzqXo8fOSpaTwpf3eQHaum111D0p1F0lHhXp+XZrnHWHUrDBdb34wocc7T+GMCslLB4ulGjGqm4dptpZ28E/FHaVWjNzcH81snpfxJr2W9XXu8Xy66fv81+7W5yIXfDmHxghQUB9rPBBIxW3T3STTl1616hS43jTtrdbWmKlWAt1xIV4ee4QnnI79h61wej9a2Hp/apw06JF2vUxIQqW814TLSR2ATkqVzzzinHR7qodM3a6K1AZEhm6Oh92Qgblod5ySPMEfliumIw2KUq1bDLsppJLRvS7S2yvzK06lG1OFV3d8+XIXrJ1Huy9VTNP6XlLslitjqozMaB/uAtSDhSlbcZ5Bx8KuLqpcZVi9mwRZUp16e/BjxHHHVlSlqXt3kk8k7d1UXqe9aAjanfv9hh3C6THpBkhqZhEZtZVuJ243K5zgE4++uz6o9SdE610ZHtz8q7MPNvIkeEzHGQsJUNpJO3HvHt8KrXw8pPDKFJqKd3lntrv5kwmkqnamrtZZlDmgVm/wCF4y/ACw1uOwLIKseWcedYivqdjyBDRS4oxQAKKKKAKSl5oxQHV9PtT2PS0oXOZpCHqC5suhyKZ8hXyVvGMFTKQN5ByeVY+FOuqnVPWvUu4NytV3dUhpk5jxGk+HHZ/wCFA4z8Tk/GuOY+Tgkvh1XolGBn8TT5m6ojAfIrbCaUP9R1vxln+fKR+CRVXJrREpLdjaDAnz17IMKTKV6MtKWf0FTaNEagTgzm4VrSRnM+a0wf5VK3fpUbLv16lILb10lls/6aXClH8owKnbhoV+NCtb3zvBVJubUZ1iOvKVqD6lJGO+dpT73bgjGa5tVXo0vXoW+RczW3payNDNx11ZWSPpIjNPSFD8khJ/OnKbf0zjJHyjUmobgfMRbahkfmtZrXcend/hXuLalqhuPSI8iSFJdIShpjeXVKyAcANLPAOQOM1ohaIuE1+ypjT4C2L3JMSBIy4ELfC0o8MjbuScrTyRjnvVeBN6zfp0LcSK0ivXqPUzelsf6Fh1PP/wCfPaZz/Kk1s/xN0+a/y3TUq+Mm9Or/ALUpqJh6OnS4d4msT4KotpdaZkukrAK3A4UhIKcn6pY7eXxpbZom+XGfaIUVLCnLrGMppRWQhpoKKSpw490Ap7/EVHdIbuT/ALPqOK9kvJEuNbaUb+q6W6fPp4sqSv8A9xWR6g2UcN9MdIp+9D6v6uVyD1nnR7+qxzWhDmtyPk7qJB8MNrzg7iewHrU+zoC8rl3OOt+IwLaw2++47vSkoWrakp93Khk9xx6E1Hc6XP8AJ9Rxp+0ieu+q0Wgxhc+k+lYvyplL7PiR3h4jauyh7/ao8670+v63phpY5/cVIR/RyoWNpq93MWNXjodF1LrMMuOk7A0cEHj3RzxTTS2np+o5EqPblxUuxo5kESHg0FjclASkq43ErAAJGaiOCppZ3vycupLryvl+l0OgVqzRrv1vTS3oz/AuL6f6k1gq89OX04Xom6RVfvMXnd+im/8AzWq3aBurlzlwrm6i2GHBTNk+KhRW2hRACdvHvZUMjyptA0VdpjNvcbWxuufimA0AtbkgNrKFEJSk494EDOKt3SC0b/KXUjjS5eS6DhY6avn3FaqhKP7yWHkj+01gbFo5/wDyety0o/Zm2xxsD8UFf9K12/RF4mm1stuw0TLtGVJgRVuELfbSpac5xtTktrwFEH3fuplctNy7bbYcy4SorC5sVMuNHJUpbjSjgKylJSM8nBIOBU93ktJteT/aY4iesV7+47c0g4sZt+oNPzwfohE5LSj/ANru00xnaY1DCb8SRZ5fhfxG0eIj+ZOR+tSj+h5sB2cq8zY0GHBkIivSQFOpLy2y4hASBk5SDk4wMGou8QbzpLUEq1SHnIc6KvY58nf4zjIIUk88GrdmqvqT/ldH/hF4PYiCClRCgQR3B70nnUu5qO6PpCJzjM9I4xKZS4cfBRG4fgRTV16A9kmGqMo/wVkpH4Kyf1q6lL6l79CrS2YzpM0p+FHarlQopKXFAHnRRRQBRRRQBQKKKAKcOzprrzDzkyQtyOlKGFqcJU0lJykJPkB5Y7UUUuDem83dK23E3WclbTyn21CQsFDivpLBzwo+ZHJpH7vdn5bEt65zHJEYhTDqn1FTRByCk593nnjzoooDGLdLnEQ+iLcZbCZCgp4NvKSHCM4KsHkjcrv6n1rOZebnKbbaemOhpuOmMhtB2pDSSSE4HcZJPPnRRUg0vXCe9OTPemyXJadu19TpLg2gBPvd+AAB91b03u8odddRdpyVvJCHVJkKBWkdknnkDyHlRRUAxj3i7MQ1Q2LnNajKKiWkPqCCVDCuAccgDPrjmmrTzzSHUNPONodTscSlRAWnIOD6jIBx6gUUUA8ZvV5ZeU+1dp6HVtJZUsSFBSm042oJz9EYGB2GBRFvl6itFmLd57DZUV7W5Ckjce54Pc+Z86KKAxZvF2ZhCEzdJrcUBQDKX1BACvpADOOfP1rJi93VmK3DTcJKojf0Yy3VKaxnJG3OME9x50UUQNq9R35dwlXD54moky1hb7jbxR4ih2JAwOPL08qjXnXX3lvPOLddWoqWtaiVKJ7kk9zRRQGuloooBD3o8qKKkCiiiioYP//Z" alt="JurisFood">
+    <p>
+      © 2025 JurisFood — Kit Jurídico para Food Service. Todos os direitos reservados.<br>
+      Esta Política de Privacidade está em conformidade com a Lei 13.709/2018 (LGPD) e com as
+      <a href="https://developers.facebook.com/policy/" target="_blank" rel="noopener">Políticas da Plataforma Meta</a>.<br><br>
+      <a href="#s1">Início</a> · <a href="#s7">Seus Direitos</a> · <a href="mailto:privacidade@jurisfood.com.br">Contato de Privacidade</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
